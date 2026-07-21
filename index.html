@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тетрадная лавка «Корешок» — блокноты и ежедневники ручной сшивки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cover-green: #1F3D2E;
+    --cover-green-dark: #162E22;
+    --page-cream: #F6F1E3;
+    --page-cream-dim: #EEE7D4;
+    --ribbon-red: #A6342A;
+    --foil-gold: #B8912F;
+    --ink: #2A2620;
+    --ink-soft: #57503F;
+    --rule-line: rgba(42,38,32,0.12);
+    --radius: 3px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--page-cream);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    color:var(--ink);
+    font-weight:600;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  a{color:inherit;}
+
+  ::selection{background:var(--foil-gold); color:var(--page-cream);}
+
+  :focus-visible{
+    outline:2px solid var(--ribbon-red);
+    outline-offset:3px;
+  }
+
+  /* ---------- signature element: bookmark ribbon progress ---------- */
+  .ribbon-track{
+    position:fixed;
+    top:0;
+    right:38px;
+    width:14px;
+    height:100vh;
+    z-index:60;
+    pointer-events:none;
+    display:none;
+  }
+  @media (min-width:760px){ .ribbon-track{display:block;} }
+  .ribbon{
+    position:absolute;
+    top:0;
+    left:0;
+    width:14px;
+    height:0%;
+    background:linear-gradient(180deg, var(--ribbon-red), #7c281f);
+    box-shadow:0 1px 3px rgba(0,0,0,0.25);
+  }
+  .ribbon::after{
+    content:"";
+    position:absolute;
+    bottom:-13px;
+    left:0;
+    width:0;
+    height:0;
+    border-left:7px solid transparent;
+    border-right:7px solid transparent;
+    border-top:13px solid #7c281f;
+  }
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--page-cream);
+    border-bottom:1px solid var(--rule-line);
+  }
+  .nav-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.25rem;
+    letter-spacing:0.01em;
+  }
+  .brand-mark{
+    width:26px; height:26px;
+    border-radius:50%;
+    background:var(--cover-green);
+    position:relative;
+    flex:none;
+  }
+  .brand-mark::after{
+    content:"";
+    position:absolute;
+    inset:6px;
+    border:1px solid var(--foil-gold);
+    border-radius:50%;
+  }
+  nav.links{
+    display:none;
+    gap:28px;
+    font-size:0.95rem;
+  }
+  @media (min-width:700px){ nav.links{display:flex;} }
+  nav.links a{
+    text-decoration:none;
+    color:var(--ink-soft);
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  nav.links a:hover{ color:var(--ink); border-color:var(--foil-gold);}
+  .nav-cta{
+    background:var(--cover-green);
+    color:var(--page-cream);
+    border:none;
+    padding:10px 18px;
+    border-radius:var(--radius);
+    font-family:'Work Sans',sans-serif;
+    font-size:0.9rem;
+    font-weight:600;
+    cursor:pointer;
+    letter-spacing:0.01em;
+  }
+  .nav-cta:hover{ background:var(--cover-green-dark); }
+
+  /* ---------- hero: open notebook spread ---------- */
+  .hero{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  .spread{
+    display:grid;
+    grid-template-columns:1fr;
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(31,61,46,0.45);
+    margin-top:34px;
+  }
+  @media (min-width:860px){ .spread{grid-template-columns:1fr 1fr;} }
+
+  .cover{
+    background:
+      radial-gradient(circle at 30% 20%, rgba(184,145,47,0.10), transparent 55%),
+      var(--cover-green);
+    color:var(--page-cream);
+    padding:56px 44px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    min-height:420px;
+  }
+  .cover::before{
+    /* spine shadow toward the fold */
+    content:"";
+    position:absolute;
+    top:0; right:0;
+    width:26px; height:100%;
+    background:linear-gradient(90deg, transparent, rgba(0,0,0,0.28));
+    display:none;
+  }
+  @media (min-width:860px){ .cover::before{display:block;} }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--foil-gold);
+    margin-bottom:18px;
+  }
+  .cover h1{
+    font-size:clamp(2rem, 4.2vw, 3rem);
+    line-height:1.08;
+    color:var(--page-cream);
+  }
+  .cover h1 em{
+    font-style:italic;
+    color:var(--foil-gold);
+  }
+  .cover p{
+    margin-top:20px;
+    max-width:38ch;
+    color:rgba(246,241,227,0.82);
+    font-size:1.02rem;
+  }
+  .foil-line{
+    margin-top:32px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    color:var(--foil-gold);
+  }
+  .foil-line::before{
+    content:"";
+    width:34px; height:1px;
+    background:var(--foil-gold);
+  }
+
+  .page{
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent, transparent 33px,
+        var(--rule-line) 33px, var(--rule-line) 34px
+      ),
+      var(--page-cream);
+    padding:56px 44px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .page::before{
+    /* margin rule, like a school notebook */
+    content:"";
+    position:absolute;
+    left:36px; top:0; bottom:0;
+    width:1px;
+    background:var(--ribbon-red);
+    opacity:0.45;
+  }
+  @media (min-width:860px){ .page::before{ left:44px; } }
+  .page-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+  }
+  .page h2{
+    font-size:1.5rem;
+    max-width:26ch;
+  }
+  .cta-row{
+    margin-top:28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .btn-primary, .btn-ghost{
+    padding:13px 24px;
+    border-radius:var(--radius);
+    font-weight:600;
+    font-size:0.95rem;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    cursor:pointer;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--ribbon-red);
+    color:var(--page-cream);
+  }
+  .btn-primary:hover{ background:#8a2b22; }
+  .btn-ghost{
+    border-color:var(--ink);
+    color:var(--ink);
+    background:transparent;
+  }
+  .btn-ghost:hover{ background:rgba(42,38,32,0.06); }
+
+  /* ---------- section shell ---------- */
+  section{
+    max-width:1180px;
+    margin:0 auto;
+    padding:96px 28px;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
+    border-bottom:1px solid var(--rule-line);
+    padding-bottom:20px;
+    margin-bottom:48px;
+    flex-wrap:wrap;
+  }
+  .section-head .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ribbon-red);
+  }
+  .section-head h2{
+    font-size:clamp(1.6rem, 3vw, 2.2rem);
+  }
+
+  /* ---------- catalog: shelf of book spines ---------- */
+  .shelf{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:18px;
+  }
+  @media (min-width:640px){ .shelf{grid-template-columns:repeat(4, 1fr);} }
+
+  .spine{
+    background:var(--spine-color, var(--cover-green));
+    border-radius:4px 4px 2px 2px;
+    color:var(--page-cream);
+    min-height:280px;
+    padding:22px 16px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease;
+    box-shadow:0 10px 22px -14px rgba(0,0,0,0.5);
+  }
+  .spine:hover, .spine:focus-visible{
+    transform:translateY(-8px);
+    box-shadow:0 20px 30px -16px rgba(0,0,0,0.55);
+  }
+  .spine::before{
+    content:"";
+    position:absolute;
+    top:0; bottom:0; left:14px;
+    width:1px;
+    background:rgba(246,241,227,0.25);
+  }
+  .spine::after{
+    content:"";
+    position:absolute;
+    top:0; bottom:0; right:14px;
+    width:1px;
+    background:rgba(246,241,227,0.25);
+  }
+  .spine .kind{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    opacity:0.75;
+  }
+  .spine h3{
+    font-size:1.15rem;
+    color:var(--page-cream);
+    margin-top:10px;
+    line-height:1.25;
+  }
+  .spine .price{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.95rem;
+    margin-top:16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid rgba(246,241,227,0.25);
+    padding-top:12px;
+  }
+
+  /* ---------- craft / stitch section ---------- */
+  .craft{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:40px;
+    align-items:center;
+  }
+  @media (min-width:860px){ .craft{grid-template-columns:1.1fr 0.9fr;} }
+  .stitch-line{
+    width:100%;
+    height:auto;
+  }
+  .craft-copy p{
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin-top:16px;
+  }
+  .spec-list{
+    list-style:none;
+    padding:0;
+    margin:28px 0 0;
+    display:grid;
+    gap:10px;
+    font-size:0.95rem;
+  }
+  .spec-list li{
+    display:flex;
+    gap:10px;
+    align-items:baseline;
+  }
+  .spec-list .mono{
+    color:var(--ribbon-red);
+    min-width:2.4em;
+  }
+
+  /* ---------- testimonials: pinned notes ---------- */
+  .notes{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:26px;
+  }
+  @media (min-width:700px){ .notes{grid-template-columns:repeat(3,1fr);} }
+  .note{
+    background:var(--page-cream-dim);
+    border:1px solid var(--rule-line);
+    border-radius:2px;
+    padding:26px 22px;
+    position:relative;
+    box-shadow:0 12px 20px -16px rgba(42,38,32,0.4);
+  }
+  .note:nth-child(odd){ transform:rotate(-1deg); }
+  .note:nth-child(even){ transform:rotate(0.8deg); }
+  .note::before{
+    content:"";
+    position:absolute;
+    top:-8px; left:50%;
+    transform:translateX(-50%);
+    width:22px; height:14px;
+    background:var(--foil-gold);
+    border-radius:2px;
+    opacity:0.85;
+  }
+  .note p{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--ink);
+  }
+  .note .who{
+    margin-top:16px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- order: ledger form ---------- */
+  .ledger{
+    background:var(--cover-green);
+    color:var(--page-cream);
+    border-radius:6px;
+    padding:52px 40px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:34px;
+  }
+  @media (min-width:860px){ .ledger{grid-template-columns:1fr 1fr;} }
+  .ledger h2{ color:var(--page-cream); }
+  .ledger p{ color:rgba(246,241,227,0.78); margin-top:14px; max-width:40ch; }
+
+  form.order-form{
+    display:grid;
+    gap:16px;
+  }
+  .field{
+    display:grid;
+    gap:6px;
+  }
+  .field label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--foil-gold);
+  }
+  .field input, .field select{
+    background:transparent;
+    border:none;
+    border-bottom:1px solid rgba(246,241,227,0.4);
+    color:var(--page-cream);
+    padding:10px 2px;
+    font-family:'Work Sans', sans-serif;
+    font-size:1rem;
+  }
+  .field input::placeholder{ color:rgba(246,241,227,0.45); }
+  .field input:focus, .field select:focus{
+    border-bottom-color:var(--foil-gold);
+    outline:none;
+  }
+  .order-form button{
+    margin-top:10px;
+    background:var(--ribbon-red);
+    color:var(--page-cream);
+    border:none;
+    padding:14px 20px;
+    border-radius:var(--radius);
+    font-weight:600;
+    cursor:pointer;
+    justify-self:start;
+  }
+  .order-form button:hover{ background:#8a2b22; }
+
+  footer{
+    max-width:1180px;
+    margin:0 auto;
+    padding:40px 28px 64px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:16px;
+    color:var(--ink-soft);
+    font-size:0.9rem;
+    border-top:1px solid var(--rule-line);
+  }
+</style>
+</head>
+<body>
+
+<div class="ribbon-track" aria-hidden="true"><div class="ribbon" id="ribbon"></div></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="brand-mark"></span>Корешок</div>
+    <nav class="links">
+      <a href="#catalog">Каталог</a>
+      <a href="#craft">Мастерская</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#order">Заказ</a>
+    </nav>
+    <button class="nav-cta">Оформить заказ</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="spread">
+      <div class="cover">
+        <span class="eyebrow">Переплётная лавка · с 2016 года</span>
+        <h1>Тетради и ежедневники, <em>сшитые</em>, а не склеенные</h1>
+        <p>Каждый блок — ниточный переплёт, плотная бумага без просветов и обложка, которая не боится сумки, дождя и ежедневного открывания на 180°.</p>
+        <span class="foil-line">Тираж от 1 экземпляра</span>
+      </div>
+      <div class="page">
+        <span class="page-note">стр. 1 — с чего начать</span>
+        <h2>Выберите формат и бумагу — мы сошьём блок за 3 дня</h2>
+        <div class="cta-row">
+          <a href="#catalog" class="btn-primary">Смотреть каталог</a>
+          <a href="#craft" class="btn-ghost">Как мы шьём</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="catalog">
+    <div class="section-head">
+      <div>
+        <div class="tag">Каталог</div>
+        <h2>Что стоит на полке</h2>
+      </div>
+      <span class="mono" style="color:var(--ink-soft); font-size:0.9rem;">4 линейки, 12 обложек</span>
+    </div>
+
+    <div class="shelf">
+      <div class="spine" style="--spine-color:#1F3D2E;" tabindex="0">
+        <div>
+          <div class="kind">Ежедневник</div>
+          <h3>«Полугодовой», датированный</h3>
+        </div>
+        <div class="price"><span>А5, 160 л.</span><span>3 200 ₽</span></div>
+      </div>
+
+      <div class="spine" style="--spine-color:#7A3B2E;" tabindex="0">
+        <div>
+          <div class="kind">Блокнот</div>
+          <h3>«В линию», плотная бумага</h3>
+        </div>
+        <div class="price"><span>А5, 96 л.</span><span>1 450 ₽</span></div>
+      </div>
+
+      <div class="spine" style="--spine-color:#4C4636;" tabindex="0">
+        <div>
+          <div class="kind">Скетчбук</div>
+          <h3>«Без линовки», для маркеров</h3>
+        </div>
+        <div class="price"><span>А4, 64 л.</span><span>2 100 ₽</span></div>
+      </div>
+
+      <div class="spine" style="--spine-color:#2E4A5C;" tabindex="0">
+        <div>
+          <div class="kind">Ежедневник</div>
+          <h3>«Недатированный», клетка</h3>
+        </div>
+        <div class="price"><span>А5, 200 л.</span><span>3 600 ₽</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="craft">
+    <div class="section-head">
+      <div>
+        <div class="tag">Мастерская</div>
+        <h2>Почему блок не рассыпается</h2>
+      </div>
+    </div>
+
+    <div class="craft">
+      <svg class="stitch-line" viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема ниточного переплёта тетради">
+        <rect x="0" y="0" width="480" height="160" rx="4" fill="#EEE7D4"/>
+        <line x1="30" y1="20" x2="30" y2="140" stroke="#A6342A" stroke-width="1" stroke-dasharray="4 5"/>
+        <g stroke="#1F3D2E" stroke-width="2" fill="none">
+          <path d="M30 30 L70 22"/>
+          <path d="M30 55 L70 47"/>
+          <path d="M30 80 L70 72"/>
+          <path d="M30 105 L70 97"/>
+          <path d="M30 130 L70 122"/>
+        </g>
+        <g fill="#B8912F">
+          <circle cx="30" cy="30" r="3"/>
+          <circle cx="30" cy="55" r="3"/>
+          <circle cx="30" cy="80" r="3"/>
+          <circle cx="30" cy="105" r="3"/>
+          <circle cx="30" cy="130" r="3"/>
+        </g>
+        <g stroke="#2A2620" stroke-opacity="0.25">
+          <line x1="90" y1="18" x2="460" y2="18"/>
+          <line x1="90" y1="42" x2="460" y2="42"/>
+          <line x1="90" y1="66" x2="460" y2="66"/>
+          <line x1="90" y1="90" x2="460" y2="90"/>
+          <line x1="90" y1="114" x2="460" y2="114"/>
+          <line x1="90" y1="138" x2="460" y2="138"/>
+        </g>
+      </svg>
+
+      <div class="craft-copy">
+        <h2>Тетрадь держит форму, потому что тетради внутри сшиты, а не приклеены к корешку</h2>
+        <p>Мы формируем блок из отдельных тетрадей по 16 страниц и прошиваем каждую льняной нитью насквозь — так блок открывается плоско и не теряет листы через год ежедневного использования.</p>
+        <ul class="spec-list">
+          <li><span class="mono">80г</span> офсетная бумага без просвечивания</li>
+          <li><span class="mono">180°</span> угол раскрытия блока</li>
+          <li><span class="mono">3 дня</span> на сшивку и обрезку блока</li>
+          <li><span class="mono">1 шт.</span> минимальный тираж на заказ</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="section-head">
+      <div>
+        <div class="tag">Отзывы</div>
+        <h2>Что пишут на полях</h2>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="note">
+        <p>«Взяла ежедневник в поездку — блок ни разу не разошёлся, хотя обычно тетради у меня разваливаются к марту».</p>
+        <div class="who">— Марина, преподаватель</div>
+      </div>
+      <div class="note">
+        <p>«Заказывал скетчбук под маркеры — бумага не коробится и не просвечивает насквозь».</p>
+        <div class="who">— Игорь, иллюстратор</div>
+      </div>
+      <div class="note">
+        <p>«Понравилось, что можно сшить тираж даже на команду из пяти человек, а не только от сотни».</p>
+        <div class="who">— Анна, руководитель проекта</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="ledger">
+      <div>
+        <div class="tag" style="color:var(--foil-gold);">Заказ</div>
+        <h2>Оформите тираж</h2>
+        <p>Оставьте формат, тираж и способ связи — мы посчитаем стоимость и напишем в течение дня.</p>
+      </div>
+      <form class="order-form">
+        <div class="field">
+          <label for="f-name">Имя</label>
+          <input id="f-name" type="text" placeholder="Как к вам обращаться">
+        </div>
+        <div class="field">
+          <label for="f-kind">Что заказываем</label>
+          <select id="f-kind">
+            <option>Ежедневник</option>
+            <option>Блокнот в линию</option>
+            <option>Скетчбук</option>
+            <option>Ежедневник в клетку</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-qty">Тираж, шт.</label>
+          <input id="f-qty" type="number" min="1" placeholder="Например, 20">
+        </div>
+        <div class="field">
+          <label for="f-contact">Телефон или e-mail</label>
+          <input id="f-contact" type="text" placeholder="Для связи">
+        </div>
+        <button type="submit">Отправить заявку</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© Тетрадная лавка «Корешок»</span>
+  <span class="mono">Ручная сшивка · заказ от 1 шт.</span>
+</footer>
+
+<script>
+  var ribbon = document.getElementById('ribbon');
+  function updateRibbon(){
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    if(ribbon){ ribbon.style.height = pct + '%'; }
+  }
+  window.addEventListener('scroll', updateRibbon, {passive:true});
+  window.addEventListener('resize', updateRibbon);
+  updateRibbon();
+
+  var form = document.querySelector('.order-form');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var btn = form.querySelector('button');
+      btn.textContent = 'Заявка отправлена';
+      btn.disabled = true;
+    });
+  }
+</script>
+
+</body>
+</html>
