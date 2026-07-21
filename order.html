@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Заказ — Тетрадная лавка «Корешок»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="ribbon-track" aria-hidden="true"><div class="ribbon" id="ribbon"></div></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark"></span>Корешок</a>
+    <nav class="links">
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="craft.html">Мастерская</a>
+      <a href="reviews.html">Отзывы</a>
+      <a href="order.html" class="active">Заказ</a>
+    </nav>
+    <a class="nav-cta" href="order.html">Оформить заказ</a>
+  </div>
+</header>
+
+<main>
+  <div class="page-hero">
+    <span class="eyebrow mono">Заказ</span>
+    <h1>Оформите тираж</h1>
+    <p>Оставьте формат, тираж и способ связи — мы посчитаем стоимость и напишем в течение дня.</p>
+  </div>
+
+  <section id="order">
+    <div class="ledger">
+      <div>
+        <div class="tag" style="color:var(--foil-gold);">Заявка</div>
+        <h2>Расскажите, что нужно</h2>
+        <p>Для тиражей от 20 экземпляров действует скидка — укажите количество, и мы посчитаем стоимость с учётом неё.</p>
+      </div>
+      <form class="order-form">
+        <div class="field">
+          <label for="f-name">Имя</label>
+          <input id="f-name" type="text" placeholder="Как к вам обращаться">
+        </div>
+        <div class="field">
+          <label for="f-kind">Что заказываем</label>
+          <select id="f-kind">
+            <option>Ежедневник, датированный</option>
+            <option>Ежедневник, недатированный</option>
+            <option>Блокнот в линию</option>
+            <option>Блокнот в клетку</option>
+            <option>Скетчбук</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-qty">Тираж, шт.</label>
+          <input id="f-qty" type="number" min="1" placeholder="Например, 20">
+        </div>
+        <div class="field">
+          <label for="f-contact">Телефон или e-mail</label>
+          <input id="f-contact" type="text" placeholder="Для связи">
+        </div>
+        <div class="field">
+          <label for="f-comment">Комментарий</label>
+          <textarea id="f-comment" placeholder="Формат, обложка, сроки — всё, что важно"></textarea>
+        </div>
+        <button type="submit">Отправить заявку</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© Тетрадная лавка «Корешок»</span>
+  <span class="mono">Ручная сшивка · заказ от 1 шт.</span>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
